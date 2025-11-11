@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCGJOGJA.ID - Marketplace Kartu Koleksi Yogyakarta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 0.75rem;
+            --radius-lg: 1rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 1rem; }
+
+        /* Header */
+        header {
+            background: rgba(30, 64, 175, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i { color: var(--accent); font-size: 1.5rem; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover { color: white; }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        .user-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: white; }
+        .btn-primary { background: var(--accent); color: white; border: none; }
+        .btn-primary:hover { background: #d97706; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius);
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn i { font-size: 1.1rem; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            width: 300px;
+            max-width: 100%;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius);
+            background: white;
+            font-size: 0.95rem;
+            min-width: 160px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--gray-100);
+        }
+
+        .product-content {
+            padding: 1.25rem;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .seller-rating i { color: var(--accent); }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.85rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-outline-sm {
+            background: transparent;
+            color: var(--gray-700);
+            border: 1.5px solid var(--gray-300);
+        }
+
+        .btn-outline-sm:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary-sm {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary-sm:hover {
+            background: #1e3a8a;
+        }
+
+        /* Community Section */
+        .community-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .community-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .community-desc {
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .community-btn {
+            background: var(--success);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .community-btn:hover {
+            background: #0d9b6f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul { list-style: none; }
+        .footer-section a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+        .footer-section a:hover { color: white; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-800);
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .tab-nav { justify-content: flex-start; overflow-x: auto; padding-bottom: 0.5rem; }
+            .search-input { width: 100%; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dragon"></i>
+                    TCGJOGJA.ID
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#katalog">Katalog</a></li>
+                        <li><a href="#jual">Jual Kartu</a></li>
+                        <li><a href="komunitas.html">Komunitas</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Masuk
+                    </a>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Daftar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <h1>TCGJOGJA.ID</h1>
+            <p>Marketplace kartu koleksi terpercaya di Yogyakarta. Temukan kartu langka impianmu dengan harga terbaik dari sesama kolektor.</p>
+            <div class="hero-cta">
+                <a href="#katalog" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1.1rem;">
+                    <i class="fas fa-search"></i>
+                    Cari Kartu
+                </a>
+                <a href="#jual" class="btn btn-outline" style="padding: 0.75rem 2rem; font-size: 1.1rem; background: white; color: var(--primary);">
+                    <i class="fas fa-plus-circle"></i>
+                    Jual Kartu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-category="all">
+                <i class="fas fa-th-large"></i>
+                Semua Kartu
+            </button>
+            <button class="tab-btn" data-category="pokemon">
+                <i class="fas fa-bolt"></i>
+                Pokémon
+            </button>
+            <button class="tab-btn" data-category="magic">
+                <i class="fas fa-hat-wizard"></i>
+                Magic: The Gathering
+            </button>
+            <button class="tab-btn" data-category="yugioh">
+                <i class="fas fa-dragon"></i>
+                Yu-Gi-Oh!
+            </button>
+            <button class="tab-btn" data-category="onepiece">
+                <i class="fas fa-anchor"></i>
+                One Piece
+            </button>
+            <button class="tab-btn" data-category="digimon">
+                <i class="fas fa-microchip"></i>
+                Digimon
+            </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <input type="text" class="search-input" placeholder="Cari kartu... (contoh: Charizard PSA 10)">
+            <select class="filter-select">
+                <option>Semua Kondisi</option>
+                <option>PSA 10</option>
+                <option>PSA 9</option>
+                <option>PSA 8</option>
+                <option>Near Mint</option>
+                <option>Excellent</option>
+                <option>Good</option>
+            </select>
+            <select class="filter-select">
+                <option>Semua Harga</option>
+                <option>Di bawah Rp 500.000</option>
+                <option>Rp 500.000 - Rp 2.000.000</option>
+                <option>Rp 2.000.000 - Rp 10.000.000</option>
+                <option>Di atas Rp 10.000.000</option>
+            </select>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+
+            <!-- Pokémon -->
+            <div class="product-card" data-category="pokemon">
+                <div class="product-badge">PSA 10</div>
+                <img src="https://via.placeholder.com/400x300/1e40af/ffffff?text=Charizard+VMAX" alt="Charizard VMAX" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">POKÉMON</span>
+                    </div>
+                    <h3 class="product-title">Charizard VMAX Rainbow Rare (Champion's Path)</h3>
+                    <div class="product-price">Rp 4.250.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(127)</span>
+                        </div>
+                        <span>Yogyakarta</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pokemon">
+                <div class="product-badge">PSA 9</div>
+                <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=Pikachu+Illustrator" alt="Pikachu Illustrator" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">POKÉMON</span>
+                    </div>
+                    <h3 class="product-title">Pikachu Illustrator (CoroCoro Promo)</h3>
+                    <div class="product-price">Rp 85.000.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(3)</span>
+                        </div>
+                        <span>Depok, Yogyakarta</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pokemon">
+                <div class="product-badge">Near Mint</div>
+                <img src="https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Umbreon+VMAX" alt="Umbreon VMAX" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">POKÉMON</span>
+                    </div>
+                    <h3 class="product-title">Umbreon VMAX Alt Art (Evolving Skies)</h3>
+                    <div class="product-price">Rp 3.800.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(89)</span>
+                        </div>
+                        <span>Sleman</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Magic: The Gathering -->
+            <div class="product-card" data-category="magic">
+                <div class="product-badge">NM</div>
+                <img src="https://via.placeholder.com/400x300/f59e0b/ffffff?text=Black+Lotus" alt="Black Lotus" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">MAGIC</span>
+                    </div>
+                    <h3 class="product-title">Black Lotus (Alpha Edition)</h3>
+                    <div class="product-price">Rp 1.250.000.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(1)</span>
+                        </div>
+                        <span>Sleman</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="magic">
+                <div class="product-badge">SP</div>
+                <img src="https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Ancestral+Recall" alt="Ancestral Recall" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">MAGIC</span>
+                    </div>
+                    <h3 class="product-title">Ancestral Recall (Beta Edition)</h3>
+                    <div class="product-price">Rp 185.000.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(8)</span>
+                        </div>
+                        <span>Bantul</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="magic">
+                <div class="product-badge">NM</div>
+                <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=Underground+Sea" alt="Underground Sea" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">MAGIC</span>
+                    </div>
+                    <h3 class="product-title">Underground Sea (Revised)</h3>
+                    <div class="product-price">Rp 42.500.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(34)</span>
+                        </div>
+                        <span>Kulon Progo</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yu-Gi-Oh! -->
+            <div class="product-card" data-category="yugioh">
+                <div class="product-badge">1st Ed</div>
+                <img src="https://via.placeholder.com/400x300/ef4444/ffffff?text=Blue-Eyes" alt="Blue-Eyes White Dragon" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">YU-GI-OH!</span>
+                    </div>
+                    <h3 class="product-title">Blue-Eyes White Dragon (LOB-001) 1st Edition</h3>
+                    <div class="product-price">Rp 45.000.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(42)</span>
+                        </div>
+                        <span>Kulon Progo</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="yugioh">
+                <div class="product-badge">Ghost Rare</div>
+                <img src="https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Dark+Magician+Girl" alt="Dark Magician Girl" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">YU-GI-OH!</span>
+                    </div>
+                    <h3 class="product-title">Dark Magician Girl (Ghost Rare)</h3>
+                    <div class="product-price">Rp 12.800.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.6</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(67)</span>
+                        </div>
+                        <span>Gunungkidul</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- One Piece -->
+            <div class="product-card" data-category="onepiece">
+                <div class="product-badge">SP</div>
+                <img src="https://via.placeholder.com/400x300/06b6d4/ffffff?text=Luffy+Gear+5" alt="Luffy Gear 5" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">ONE PIECE</span>
+                    </div>
+                    <h3 class="product-title">Monkey D. Luffy (Gear 5) - Secret Rare</h3>
+                    <div class="product-price">Rp 2.800.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(89)</span>
+                        </div>
+                        <span>Gunungkidul</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="onepiece">
+                <div class="product-badge">Alt Art</div>
+                <img src="https://via.placeholder.com/400x300/ef4444/ffffff?text=Shanks+Leader" alt="Shanks Leader" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">ONE PIECE</span>
+                    </div>
+                    <h3 class="product-title">Shanks (Leader) - Alternate Art</h3>
+                    <div class="product-price">Rp 1.950.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(112)</span>
+                        </div>
+                        <span>Yogyakarta Kota</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digimon -->
+            <div class="product-card" data-category="digimon">
+                <div class="product-badge">Alt Art</div>
+                <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=Omnimon" alt="Omnimon" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">DIGIMON</span>
+                    </div>
+                    <h3 class="product-title">Omnimon (Alternate Art) - BT1-084</h3>
+                    <div class="product-price">Rp 1.150.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(56)</span>
+                        </div>
+                        <span>Yogyakarta Kota</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="digimon">
+                <div class="product-badge">SR</div>
+                <img src="https://via.placeholder.com/400x300/f59e0b/ffffff?text=WarGreymon" alt="WarGreymon" class="product-img">
+                <div class="product-content">
+                    <div class="product-header">
+                        <span class="product-category">DIGIMON</span>
+                    </div>
+                    <h3 class="product-title">WarGreymon (Secret Rare) - BT3-018</h3>
+                    <div class="product-price">Rp 750.000</div>
+                    <div class="product-meta">
+                        <div class="seller-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                            <span style="color: var(--gray-500); margin-left: 0.25rem;">(78)</span>
+                        </div>
+                        <span>Depok</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="komunitas.html" class="btn btn-outline-sm">
+                            <i class="fas fa-message"></i>
+                            Chat
+                        </a>
+                        <a href="#" class="btn btn-primary-sm">
+                            <i class="fas fa-shopping-cart"></i>
+                            Beli
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Community Section -->
+        <div class="community-section">
+            <h2 class="community-title">
+                <i class="fas fa-users"></i>
+                Bergabung dengan Komunitas TCG Yogyakarta
+            </h2>
+            <p class="community-desc">
+                Diskusi kartu langka, deck building, event locals, dan jual beli aman — semua dalam satu tempat.
+            </p>
+            <a href="komunitas.html" class="community-btn">
+                <i class="fas fa-comments"></i>
+                Masuk ke Komunitas
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TCGJOGJA.ID</h3>
+                    <p style="color: var(--gray-400); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Marketplace kartu koleksi terpercaya di Yogyakarta sejak 2025.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kategori</h3>
+                    <ul>
+                        <li><a href="#">Pokémon TCG</a></li>
+                        <li><a href="#">Magic: The Gathering</a></li>
+                        <li><a href="#">Yu-Gi-Oh!</a></li>
+                        <li><a href="#">One Piece TCG</a></li>
+                        <li><a href="#">Digimon CCG</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Jual Kartu</a></li>
+                        <li><a href="#">Beli Kartu</a></li>
+                        <li><a href="#">Grading Service</a></li>
+                        <li><a href="komunitas.html">Komunitas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <ul>
+                        <li><a href="#">WhatsApp: 0812-3456-7890</a></li>
+                        <li><a href="#">Email: info@tcgjogja.id</a></li>
+                        <li><a href="#">Instagram: @tcgjogja.id</a></li>
+                        <li><a href="#">Lokasi: Depok, Yogyakarta</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TCGJOGJA.ID. Semua hak cipta dilindungi. Dibuat dengan love di Yogyakarta.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                const shouldShow = title.includes(searchTerm);
+                card.style.display = shouldShow ? 'block' : 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>

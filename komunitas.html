@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komunitas TCGJOGJA.ID - Yogyakarta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 0.75rem;
+            --radius-lg: 1rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 1rem; }
+
+        /* Header */
+        header {
+            background: rgba(30, 64, 175, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i { color: var(--accent); font-size: 1.5rem; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover { color: white; }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        .user-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: white; }
+        .btn-primary { background: var(--accent); color: white; border: none; }
+        .btn-primary:hover { background: #d97706; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--gray-600);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-light);
+        }
+
+        /* Community Grid */
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .community-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Room List */
+        .room-list-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .room-list-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .room-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: var(--radius);
+        }
+
+        .room-item:hover {
+            background: var(--gray-50);
+        }
+
+        .room-item.active {
+            background: var(--primary-light);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .room-item:last-child { border-bottom: none; }
+
+        .room-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .room-info p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 0.25rem;
+        }
+
+        .room-item.active .room-info p { color: rgba(255,255,255,0.9); }
+
+        .room-meta {
+            text-align: right;
+            font-size: 0.8rem;
+        }
+
+        .room-users {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .room-last-msg {
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        .room-item.active .room-last-msg { color: rgba(255,255,255,0.8); }
+
+        /* Chat Area */
+        .chat-area {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 680px;
+        }
+
+        .chat-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-50);
+            border-top-left-radius: var(--radius-lg);
+            border-top-right-radius: var(--radius-lg);
+        }
+
+        .chat-header h3 {
+            font-weight: 700;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+
+        .chat-status i { color: var(--success); }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        .message-meta {
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            opacity: 0.8;
+        }
+
+        .message.sent .message-meta { text-align: right; }
+
+        .chat-input-area {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--gray-300);
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #1e3a8a;
+            transform: scale(1.05);
+        }
+
+        /* Create Room */
+        .create-room {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .create-room-btn {
+            background: var(--success);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .create-room-btn:hover {
+            background: #0d9b6f;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul { list-style: none; }
+        .footer-section a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+        .footer-section a:hover { color: white; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-800);
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .community-grid { grid-template-columns: 1fr; }
+            .chat-area { height: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dragon"></i>
+                    TCGJOGJA.ID
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Marketplace</a></li>
+                        <li><a href="index.html#jual">Jual Kartu</a></li>
+                        <li><a href="#">Komunitas</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i>
+                        Kembali
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Kembali ke Marketplace
+            </a>
+            <h1>Komunitas TCG Yogyakarta</h1>
+            <p>Ngobrol, jual beli, deck building, dan event locals — semua di sini!</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="community-grid">
+
+            <!-- Room List -->
+            <div class="room-list-card">
+                <h3><i class="fas fa-comments"></i> Ruang Obrolan</h3>
+                <div class="room-item active" onclick="selectRoom('pokemon')">
+                    <div class="room-info">
+                        <h4>Pokémon TCG Jogja</h4>
+                        <p>Charizard, PSA, deck meta</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">142 online</div>
+                        <div class="room-last-msg">Baru saja</div>
+                    </div>
+                </div>
+                <div class="room-item" onclick="selectRoom('magic')">
+                    <div class="room-info">
+                        <h4>Magic: The Gathering YK</h4>
+                        <p>Commander, Modern, Legacy</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">89 online</div>
+                        <div class="room-last-msg">3 menit lalu</div>
+                    </div>
+                </div>
+                <div class="room-item" onclick="selectRoom('yugioh')">
+                    <div class="room-info">
+                        <h4>Yu-Gi-Oh! Duelist Jogja</h4>
+                        <p>Meta deck, OCG, locals</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">74 online</div>
+                        <div class="room-last-msg">7 menit lalu</div>
+                    </div>
+                </div>
+                <div class="room-item" onclick="selectRoom('onepiece')">
+                    <div class="room-info">
+                        <h4>One Piece TCG Indonesia</h4>
+                        <p>OP-05, Leader, promo</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">62 online</div>
+                        <div class="room-last-msg">12 menit lalu</div>
+                    </div>
+                </div>
+                <div class="room-item" onclick="selectRoom('digimon')">
+                    <div class="room-info">
+                        <h4>Digimon Card Game Jogja</h4>
+                        <p>BT-16, alt art, locals</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">45 online</div>
+                        <div class="room-last-msg">18 menit lalu</div>
+                    </div>
+                </div>
+                <div class="room-item" onclick="selectRoom('general')">
+                    <div class="room-info">
+                        <h4>General TCG Chat</h4>
+                        <p>Ngobrol santai, jual beli</p>
+                    </div>
+                    <div class="room-meta">
+                        <div class="room-users">203 online</div>
+                        <div class="room-last-msg">Baru saja</div>
+                    </div>
+                </div>
+
+                <div class="create-room">
+                    <button class="create-room-btn">
+                        <i class="fas fa-plus"></i>
+                        Buat Ruang Baru
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h3 id="roomTitle">
+                        <i class="fas fa-bolt"></i> Pokémon TCG Jogja
+                    </h3>
+                    <div class="chat-status">
+                        <i class="fas fa-circle"></i>
+                        <span id="onlineCount">142 online</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        <strong>Andi</strong>
+                        <div>Ada yang jual Charizard VMAX PSA 10?</div>
+                        <div class="message-meta">19:45</div>
+                    </div>
+                    <div class="message received">
+                        <strong>Budi</strong>
+                        <div>Ada, 4.5 jt, bisa COD di Jogja</div>
+                        <div class="message-meta">19:46</div>
+                    </div>
+                    <div class="message sent">
+                        <div>Keren! Bisa ketemu di Malioboro?</div>
+                        <div class="message-meta">19:47</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" placeholder="Ketik pesan..." id="messageInput">
+                    <button class="send-btn" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TCGJOGJA.ID</h3>
+                    <p style="color: var(--gray-400); font-size: 0.9rem; margin-top: 0.5rem;">
+                        Komunitas & marketplace kartu koleksi terbesar di Yogyakarta.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Komunitas</h3>
+                    <ul>
+                        <li><a href="#">Pokémon TCG</a></li>
+                        <li><a href="#">Magic: The Gathering</a></li>
+                        <li><a href="#">Yu-Gi-Oh!</a></li>
+                        <li><a href="#">One Piece TCG</a></li>
+                        <li><a href="#">Digimon CCG</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Event</h3>
+                    <ul>
+                        <li><a href="#">Locals Mingguan</a></li>
+                        <li><a href="#">Turnamen Bulanan</a></li>
+                        <li><a href="#">Workshop Deck</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><a href="#">WA: 0812-3456-7890</a></li>
+                        <li><a href="#">Email: komunitas@tcgjogja.id</a></li>
+                        <li><a href="#">IG: @tcgjogja.komunitas</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TCGJOGJA.ID • Dibuat dengan love di Depok, Yogyakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const rooms = {
+            pokemon: { name: "Pokémon TCG Jogja", online: 142, icon: "bolt" },
+            magic: { name: "Magic: The Gathering YK", online: 89, icon: "hat-wizard" },
+            yugioh: { name: "Yu-Gi-Oh! Duelist Jogja", online: 74, icon: "dragon" },
+            onepiece: { name: "One Piece TCG Indonesia", online: 62, icon: "anchor" },
+            digimon: { name: "Digimon Card Game Jogja", online: 45, icon: "microchip" },
+            general: { name: "General TCG Chat", online: 203, icon: "comments" }
+        };
+
+        let currentRoom = 'pokemon';
+
+        function selectRoom(roomId) {
+            currentRoom = roomId;
+            const room = rooms[roomId];
+
+            // Update active room
+            document.querySelectorAll('.room-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.room-item[onclick="selectRoom('${roomId}')"]`).classList.add('active');
+
+            // Update header
+            document.getElementById('roomTitle').innerHTML = `<i class="fas fa-${room.icon}"></i> ${room.name}`;
+            document.getElementById('onlineCount').textContent = `${room.online} online`;
+
+            // Clear messages
+            document.getElementById('chatMessages').innerHTML = '';
+
+            // Load sample
+            const samples = {
+                pokemon: [
+                    { text: "Ada yang jual Charizard VMAX PSA 10?", sender: "Andi", time: "19:45", type: "received" },
+                    { text: "Ada, 4.5 jt, bisa COD", sender: "Budi", time: "19:46", type: "received" },
+                    { text: "Keren! Bisa ketemu di Malioboro?", sender: "Kamu", time: "19:47", type: "sent" }
+                ],
+                general: [
+                    { text: "Ada event locals minggu ini?", sender: "Siti", time: "19:55", type: "received" },
+                    { text: "Iya, di Warung Kopi TCG, Minggu 14:00", sender: "Admin", time: "19:56", type: "received" }
+                ]
+            };
+
+            (samples[roomId] || []).forEach(msg => addMessage(msg.text, msg.sender, msg.time, msg.type));
+        }
+
+        function addMessage(text, sender, time, type) {
+            const container = document.getElementById('chatMessages');
+            const el = document.createElement('div');
+            el.className = `message ${type}`;
+            el.innerHTML = type === 'received' 
+                ? `<strong>${sender}</strong><div>${text}</div><div class="message-meta">${time}</div>`
+                : `<div>${text}</div><div class="message-meta">${time}</div>`;
+            container.appendChild(el);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Send message
+        document.getElementById('sendButton').addEventListener('click', sendMessage);
+        document.getElementById('messageInput').addEventListener('keypress', e => e.key === 'Enter' && sendMessage());
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const now = new Date();
+            const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+            addMessage(text, "Kamu", time, "sent");
+            input.value = '';
+
+            setTimeout(() => {
+                const replies = ["Oke", "Sip", "Mantap", "Bisa!", "Ada yang minat?"];
+                addMessage(replies[Math.floor(Math.random() * replies.length)], "Pengguna Lain", time, "received");
+            }, 1000 + Math.random() * 2000);
+        }
+
+        // Init
+        window.onload = () => selectRoom('pokemon');
+    </script>
+
+</body>
+</html>
